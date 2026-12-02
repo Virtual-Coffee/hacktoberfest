@@ -45,7 +45,7 @@ export default function ChoiceCard({ choice }: { choice: Choice }) {
 				</ul>
 				<div>
 					{choice.button.disabled ? (
-						<Button color="disabled" className="w-full text-center">
+						<Button color="disabled" className="w-full text-center shadow-sm">
 							{choice.button.text}
 						</Button>
 					) : (

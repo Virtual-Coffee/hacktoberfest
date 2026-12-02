@@ -89,7 +89,7 @@ export default function Page() {
 									</Button>
 								) : newSubmissionsClosed ? (
 									<Button size="md" color="disabled">
-										All full!
+										Coming Soon!
 									</Button>
 								) : (
 									<Button size="md" href="/contributors">
@@ -149,7 +149,7 @@ export default function Page() {
 									</Button>
 								) : newSubmissionsClosed ? (
 									<Button size="md" color="disabled">
-										All full!
+										Coming Soon!
 									</Button>
 								) : (
 									<Button size="md" href="/maintainers">

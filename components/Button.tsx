@@ -9,9 +9,9 @@ const colors = {
 	primary: 'text-on-brand bg-button hover:bg-brand-hover border-transparent',
 	secondary:
 		'text-button hover:text-brand-hover bg-brand-subtle border-button hover:border-brand-hover',
-	// Status label for an unavailable action. Always renders a non-interactive
-	// <span>, so it never looks clickable while doing nothing.
-	disabled: 'text-gray-600 dashed-outline',
+	// Status label for an unavailable action. Looks like a primary button but
+	// always renders a non-interactive <span> with no hover state.
+	disabled: 'text-on-brand bg-button border-transparent cursor-default',
 }
 
 const sizes = {

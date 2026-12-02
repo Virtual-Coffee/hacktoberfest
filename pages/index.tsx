@@ -17,7 +17,7 @@ const getChoices = function (newSubmissionsClosed: boolean): Choice[] {
 			],
 			button: newSubmissionsClosed
 				? {
-						text: 'All full!',
+						text: 'Coming Soon!',
 						disabled: true,
 						link: '/contributors',
 					}
@@ -37,7 +37,7 @@ const getChoices = function (newSubmissionsClosed: boolean): Choice[] {
 			],
 			button: newSubmissionsClosed
 				? {
-						text: 'All full!',
+						text: 'Coming Soon!',
 						disabled: true,
 						link: '/maintainers',
 					}
