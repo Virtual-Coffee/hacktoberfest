@@ -74,14 +74,14 @@ const isVisible = (
 	return true
 }
 
-const isCurrent = (item: NavItem, pathname: string) =>
+const isCurrent = (item: NavItem, pathname: string, asPath: string) =>
 	item.matchPrefix
 		? pathname === item.href || pathname.startsWith(`${item.href}/`)
-		: pathname === item.href
+		: asPath === item.href
 
 export default function Nav() {
 	const { data: session, status: sessionStatus } = useSessionStatus()
-	const { pathname } = useRouter()
+	const { pathname, asPath } = useRouter()
 
 	return (
 		<>
@@ -124,7 +124,7 @@ export default function Nav() {
 												matchPrefix: _matchPrefix,
 												...rest
 											} = item
-											const current = isCurrent(item, pathname)
+											const current = isCurrent(item, pathname, asPath)
 
 											return (
 												<Link
@@ -228,7 +228,7 @@ export default function Nav() {
 										matchPrefix: _matchPrefix,
 										...rest
 									} = item
-									const current = isCurrent(item, pathname)
+									const current = isCurrent(item, pathname, asPath)
 
 									return (
 										<Link
