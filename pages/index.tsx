@@ -17,7 +17,7 @@ const getChoices = function (newSubmissionsClosed: boolean): Choice[] {
 			],
 			button: newSubmissionsClosed
 				? {
-						text: 'Coming Soon!',
+						text: 'Coming soon!',
 						disabled: true,
 						link: '/contributors',
 					}
@@ -37,7 +37,7 @@ const getChoices = function (newSubmissionsClosed: boolean): Choice[] {
 			],
 			button: newSubmissionsClosed
 				? {
-						text: 'Coming Soon!',
+						text: 'Coming soon!',
 						disabled: true,
 						link: '/maintainers',
 					}
@@ -55,10 +55,16 @@ const getChoices = function (newSubmissionsClosed: boolean): Choice[] {
 				'Have some fun',
 				'Connect with people across open-source communities',
 			],
-			button: {
-				text: "I'd Love to Help!",
-				link: '/mentors',
-			},
+			button: newSubmissionsClosed
+				? {
+						text: 'Coming soon!',
+						disabled: true,
+						link: '/mentors',
+					}
+				: {
+						text: "I'd Love to Help!",
+						link: '/mentors',
+					},
 		},
 	]
 }

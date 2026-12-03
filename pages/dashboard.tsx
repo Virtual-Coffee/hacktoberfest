@@ -89,7 +89,7 @@ export default function Page() {
 									</Button>
 								) : newSubmissionsClosed ? (
 									<Button size="md" color="disabled">
-										Coming Soon!
+										Coming soon!
 									</Button>
 								) : (
 									<Button size="md" href="/contributors">
@@ -149,7 +149,7 @@ export default function Page() {
 									</Button>
 								) : newSubmissionsClosed ? (
 									<Button size="md" color="disabled">
-										Coming Soon!
+										Coming soon!
 									</Button>
 								) : (
 									<Button size="md" href="/maintainers">
@@ -219,6 +219,10 @@ export default function Page() {
 								  mentorsSubmission.data ? (
 									<Button size="md" href="/mentors">
 										Update your submission
+									</Button>
+								) : newSubmissionsClosed ? (
+									<Button size="md" color="disabled">
+										Coming soon!
 									</Button>
 								) : (
 									<Button size="md" href="/mentors">

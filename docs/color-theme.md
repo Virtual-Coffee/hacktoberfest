@@ -52,11 +52,11 @@ Components should use these names instead of raw palette names, so every pairing
 
 ### `Button` (`components/Button.tsx`)
 
-| `color`             | Look                                                              | Use                                                    |
-| ------------------- | ----------------------------------------------------------------- | ------------------------------------------------------ |
-| `primary` (default) | Purple-mid fill, white text, darkens to purple-dark on hover      | Main calls to action                                   |
-| `secondary`         | Near-white fill, purple-mid text and 1px border, darkens on hover | Secondary actions (pagination, Export CSV, Try again)  |
-| `disabled`          | Same purple-mid fill and white text as `primary`, no hover change | Status labels for unavailable actions ("Coming Soon!") |
+| `color`             | Look                                                              | Use                                                   |
+| ------------------- | ----------------------------------------------------------------- | ----------------------------------------------------- |
+| `primary` (default) | Purple-mid fill, white text, darkens to purple-dark on hover      | Main calls to action                                  |
+| `secondary`         | Near-white fill, purple-mid text and 1px border, darkens on hover | Secondary actions (pagination, Export CSV, Try again) |
+| `disabled`          | Gray text with a long-dash outline                                | Status labels for unavailable actions ("All full!")   |
 
 - Hover changes fade over 300ms (`transition-colors duration-300 ease-out`).
 - The `disabled` prop fades a real button to 50% opacity and blocks clicks.
@@ -72,7 +72,7 @@ Exception: links inside a colored `Alert` may keep the alert's color when it car
 
 ### `dashed-outline` utility
 
-Currently unused (it previously styled the closed signup labels). A dashed border with custom dash length (10px dashes, 6px gaps, 2px stroke, 6px radius). CSS `border-style: dashed` can't control dash length, so it is drawn as an SVG background. The stroke color (`gray-300`, `#d1d5dc`) is hard-coded in the SVG because data URIs can't read CSS variables.
+A dashed border with custom dash length (10px dashes, 6px gaps, 2px stroke, 6px radius). CSS `border-style: dashed` can't control dash length, so it is drawn as an SVG background. The stroke color (`gray-300`, `#d1d5dc`) is hard-coded in the SVG because data URIs can't read CSS variables.
 
 ### Global styles
 
@@ -90,15 +90,15 @@ Currently unused (it previously styled the closed signup labels). A dashed borde
 - Slack channel names are turquoise badges.
 - Extra bottom padding below the heading section.
 
-**Role cards (`components/ChoiceCard.tsx`):** purple-mid top bar, turquoise-mid checkmarks, `Button` for the action, `disabled` style for "Coming Soon!" (with `shadow-sm` to match the active button).
+**Role cards (`components/ChoiceCard.tsx`):** purple-mid top bar, turquoise-mid checkmarks, `Button` for the action, `disabled` style for "All full!".
 
 **Navbar (`components/Nav.tsx`):** purple tint background, purple-light bottom border, `gray-600` links, purple current-page underline.
 
-**Dashboard (`pages/dashboard.tsx`):** "Coming Soon!" labels use the `disabled` button style.
+**Dashboard (`pages/dashboard.tsx`):** "All full!" labels use the `disabled` button style.
 
 **Forms and admin:** checkboxes, radios, and focus rings use the theme; input borders darkened to `gray-500`; old orange, indigo, and blue accents replaced.
 
-**Copy:** closed signup labels read "Coming Soon!" everywhere.
+**Copy:** "All full!" capitalization made consistent.
 
 ## Accessibility (WCAG 2.2 AA)
 
@@ -122,7 +122,7 @@ Currently unused (it previously styled the closed signup labels). A dashed borde
 | Turquoise-mid checkmark on `gray-50`         | 3.3:1    | 3:1 non-text |
 | `gray-500` input border on white             | 4.8:1    | 3:1 non-text |
 
-Dividers and the role card top bar are decorative and have no contrast requirement.
+Dividers, the dashed "All full!" outline, and the role card top bar are decorative and have no contrast requirement.
 
 ### Issues fixed along the way
 
