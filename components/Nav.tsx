@@ -77,7 +77,7 @@ const isVisible = (
 const isCurrent = (item: NavItem, pathname: string, asPath: string) =>
 	item.matchPrefix
 		? pathname === item.href || pathname.startsWith(`${item.href}/`)
-		: asPath === item.href
+		: asPath.replace(/\?[^#]*/, '') === item.href
 
 export default function Nav() {
 	const { data: session, status: sessionStatus } = useSessionStatus()
