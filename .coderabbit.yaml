@@ -55,19 +55,28 @@ reviews:
         and keep sensitive responses uncacheable.
     - path: 'util/{requireAdmin,admin,data,formApiHandler}.ts'
       instructions: >-
-        Server-only: these import @/db or lib/auth. Value imports are fine in
-        pages/api routes and in code used only by getServerSideProps, but
-        components and page render code may only `import type` from them, or
-        the database driver lands in the browser bundle. Client-safe helpers
-        (util/globals.ts, util/adminForms.ts, util/adminYear.ts,
-        util/adminFields.ts) must stay free of server imports.
+        Server-only: these import @/db or lib/auth. Only pages/api routes and
+        code used solely by getServerSideProps may import values from them.
+    - path: 'util/{globals,adminForms,adminYear,adminFields}.ts'
+      instructions: >-
+        Client-safe: imported by components and page render code. Must not
+        import values from @/db, lib/auth or the server-only utils
+        (util/requireAdmin, admin, data, formApiHandler); `import type` is fine.
+    - path: 'pages/**/*.tsx'
+      instructions: >-
+        Page render code ships to the browser: only `import type` from the
+        server-only utils (util/requireAdmin, admin, data, formApiHandler),
+        or the database driver lands in the client bundle. Value imports are
+        fine when used solely inside getServerSideProps.
     - path: 'components/**'
       instructions: >-
         Follow docs/color-theme.md (WCAG 2.2 AA): use its semantic color
         tokens (brand, button, on-brand, focus, ...) and raw osweave-* palette
-        tokens only where no semantic token fits; keep contrast, focus states and keyboard access, give images
-        meaningful alt text (alt="" if decorative), and label icon-only
-        controls.
+        tokens only where no semantic token fits; keep contrast, focus states
+        and keyboard access, give images meaningful alt text (alt="" if
+        decorative), and label icon-only controls. Components run in the
+        browser: only `import type` from the server-only utils
+        (util/requireAdmin, admin, data, formApiHandler).
     - path: 'data/forms.tsx'
       instructions: >-
         Form definitions drive validation and the admin/CSV views. Check that
