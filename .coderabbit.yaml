@@ -55,8 +55,10 @@ reviews:
         and keep sensitive responses uncacheable.
     - path: 'util/{requireAdmin,admin,data,formApiHandler}.ts'
       instructions: >-
-        Server-only: these import @/db or lib/auth. Pages and components may
-        `import type` from them but never import values. Client-safe helpers
+        Server-only: these import @/db or lib/auth. Value imports are fine in
+        pages/api routes and in code used only by getServerSideProps, but
+        components and page render code may only `import type` from them, or
+        the database driver lands in the browser bundle. Client-safe helpers
         (util/globals.ts, util/adminForms.ts, util/adminYear.ts,
         util/adminFields.ts) must stay free of server imports.
     - path: 'components/**'
