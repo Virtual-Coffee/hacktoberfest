@@ -53,14 +53,17 @@ reviews:
         must call requireAdmin (util/requireAdmin.ts); the client AdminGate is
         not a security boundary. Never return other users' PII to non-admins,
         and keep sensitive responses uncacheable.
-    - path: 'util/{requireAdmin,admin*,data}.ts'
+    - path: 'util/{requireAdmin,admin,data,formApiHandler}.ts'
       instructions: >-
-        Server-only. Must not be imported by client components; only
-        util/globals.ts is client-safe.
+        Server-only: these import @/db or lib/auth. Pages and components may
+        `import type` from them but never import values. Client-safe helpers
+        (util/globals.ts, util/adminForms.ts, util/adminYear.ts,
+        util/adminFields.ts) must stay free of server imports.
     - path: 'components/**'
       instructions: >-
-        Follow docs/color-theme.md (WCAG 2.2 AA): use osweave-* Tailwind
-        tokens, keep contrast, focus states and keyboard access, give images
+        Follow docs/color-theme.md (WCAG 2.2 AA): use its semantic color
+        tokens (brand, button, on-brand, focus, ...) and raw osweave-* palette
+        tokens only where no semantic token fits; keep contrast, focus states and keyboard access, give images
         meaningful alt text (alt="" if decorative), and label icon-only
         controls.
     - path: 'data/forms.tsx'
