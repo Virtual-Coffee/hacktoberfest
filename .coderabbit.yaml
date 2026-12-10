@@ -1,109 +1,55 @@
-# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+# yaml-language-server: $schema=https://www.coderabbit.ai/integrations/schema.v3.json
+#
+# Review guidance and custom checks are Markdown files in .coderabbit/. Finishing
+# touches and the bots CodeRabbit skips are set in its dashboard, not here.
+version: 3
 language: en-US
-# Many contributors are making their first open source PR (OSWeave).
-tone_instructions: >-
-  Be welcoming to first-time open source contributors. Explain the why behind
-  each suggestion in plain language and keep it brief. Skip style nits that
-  Prettier already handles.
 
 reviews:
-  profile: chill
-  suggested_labels: false
-  suggested_reviewers: false
-  estimate_code_review_effort: false
+  behavior:
+    profile: chill
+    # Requests changes on blocking findings, approves once they're resolved and
+    # merge risk is low; the main ruleset still requires a human code-owner
+    # review.
+    auto_approvals:
+      enabled: true
+      max_merge_risk: low
+    merge_risk_instructions: >-
+      Rate at least moderate: a database schema or migration change; a change to
+      sign-in, admin access or API routes, or to who can see members' data; a
+      change to form field keys; any netlify.toml change, including the signup
+      pause and the year; a workflow or repository policy change under .github/.
+      Docs, copy, image and styling-only changes are low or minimal.
+    # Generated or frozen files — never review-worthy. Snapshots are drizzle-kit
+    # bookkeeping rewritten on every `pnpm db:generate` (see drizzle.config.ts);
+    # its migration.sql is copied verbatim into netlify/database/migrations,
+    # which is the copy we review. auth.ts is Better Auth CLI output and must not
+    # be hand-edited (README).
+    path_filters:
+      - '!pnpm-lock.yaml'
+      - '!db/.drizzle/**/snapshot.json'
+      - '!db/.drizzle/**/migration.sql'
+      - '!db/schema/auth.ts'
+      - '!assets/**'
+    code_guidelines:
+      enabled: true
+      filePatterns:
+        - 'README.md'
+        - '**/CLAUDE.md'
+        - 'CONTEXT.md'
+        - 'docs/**/*.md'
   auto_review:
     enabled: true
     drafts: false
     # Any target branch, not just main — stacked PRs target their parent layer.
     base_branches:
       - '.*'
-  # Generated or frozen files — never review-worthy. Snapshots are drizzle-kit
-  # bookkeeping rewritten on every `pnpm db:generate` (see drizzle.config.ts);
-  # its migration.sql is copied verbatim into netlify/database/migrations, which
-  # is the copy we review. auth.ts is Better Auth CLI output and must not be
-  # hand-edited (README).
-  path_filters:
-    - '!pnpm-lock.yaml'
-    - '!db/.drizzle/**/snapshot.json'
-    - '!db/.drizzle/**/migration.sql'
-    - '!db/schema/auth.ts'
-    - '!assets/**'
-  path_instructions:
-    - path: 'netlify/database/migrations/**'
-      instructions: >-
-        Netlify applies these on deploy; drizzle-kit only authors the SQL.
-        Never edit an existing migration, only add new numbered ones. Flag
-        destructive or locking changes (DROP, NOT NULL without a default,
-        non-concurrent index) and any mismatch with db/schema/app.ts.
-    - path: 'db/schema/app.ts'
-      instructions: >-
-        Schema changes need a matching new migration in
-        netlify/database/migrations (README "Changing the database schema").
-        Never suggest running drizzle-kit migrate or push.
-    - path: 'lib/auth.ts'
-      instructions: >-
-        Security-critical. `role` and `orgRoleSyncedAt` must stay
-        `input: false`. Do not introduce BETTER_AUTH_URL; the base URL comes
-        from the allowedHosts allowlist. Never hard-code secrets or expose
-        them through NEXT_PUBLIC_* variables.
-    - path: 'pages/api/**'
-      instructions: >-
-        Validate input server-side with zod (util/formSchema.ts) and use
-        util/formApiHandler.ts for form routes. Routes under pages/api/admin
-        must call requireAdmin (util/requireAdmin.ts); the client AdminGate is
-        not a security boundary. Never return other users' PII to non-admins,
-        and keep sensitive responses uncacheable.
-    - path: 'util/{requireAdmin,admin,data,formApiHandler}.ts'
-      instructions: >-
-        Server-only: these import @/db or lib/auth. Value imports from them are
-        fine in other server-only code (each other, pages/api routes, code
-        used solely by getServerSideProps), never in browser code.
-    - path: 'util/{globals,adminForms,adminYear,adminFields}.ts'
-      instructions: >-
-        Client-safe: imported by components and page render code. Must not
-        import values from @/db, lib/auth or the server-only utils
-        (util/requireAdmin, admin, data, formApiHandler); `import type` is fine.
-    - path: 'pages/**/*.tsx'
-      instructions: >-
-        Page render code ships to the browser: only `import type` from the
-        server-only utils (util/requireAdmin, admin, data, formApiHandler),
-        or the database driver lands in the client bundle. Value imports are
-        fine when used solely inside getServerSideProps.
-    - path: 'components/**'
-      instructions: >-
-        Follow docs/color-theme.md (WCAG 2.2 AA): use its semantic color
-        tokens (brand, button, on-brand, focus, ...) and raw osweave-* palette
-        tokens only where no semantic token fits; keep contrast, focus states
-        and keyboard access, give images meaningful alt text (alt="" if
-        decorative), and label icon-only controls. Components run in the
-        browser: only `import type` from the server-only utils
-        (util/requireAdmin, admin, data, formApiHandler).
-    - path: 'data/forms.tsx'
-      instructions: >-
-        Form definitions drive validation and the admin/CSV views. Check that
-        field keys stay in sync with db/schema/app.ts and util/admin*.ts, and
-        that labels and help text are clear and accessible.
-    - path: 'netlify.toml'
-      instructions: >-
-        NEXT_PUBLIC_* values are inlined at build time; confirm changes to
-        NEXT_PUBLIC_SIGNUPS_PAUSED or NEXT_PUBLIC_HACKTOBERFEST_YEAR are
-        intentional. Never put secrets here.
-    - path: 'docs/**'
-      instructions: >-
-        Keep docs accurate against the code; docs/color-theme.md must match
-        styles/globals.css.
-    - path: '.github/**'
-      instructions: >-
-        Deploy previews of fork PRs can reach secrets; scrutinize workflow or
-        policy changes carefully.
-  pre_merge_checks:
-    docstrings:
-      mode: off # comments are one-line pointers, not doc prose
-  finishing_touches:
-    docstrings:
-      enabled: false
-    unit_tests:
-      enabled: false # no test framework or tests in this repo
+  output:
+    metadata:
+      labels:
+        mode: 'off'
+      reviewers:
+        mode: 'off'
   # Prettier and tsc are the repo's only checks; these would conflict with
   # Prettier, misread Tailwind v4, or have nothing to lint.
   tools:
@@ -130,11 +76,9 @@ reviews:
     reactDoctor:
       enabled: false
 
-knowledge_base:
-  code_guidelines:
-    enabled: true
-    filePatterns:
-      - 'README.md'
-      - '**/CLAUDE.md'
-      - 'CONTEXT.md'
-      - 'docs/**/*.md'
+fun:
+  # Many contributors are making their first open source PR (OSWeave).
+  tone_instructions: >-
+    Be welcoming to first-time open source contributors. Explain the why behind
+    each suggestion in plain language and keep it brief. Skip style nits that
+    Prettier already handles.
